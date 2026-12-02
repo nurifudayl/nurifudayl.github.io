@@ -38,6 +38,12 @@ items:
 
     institution: "Dizgin"
 
+    contributors:
+      - name: "E. Haktan Altın"
+        label: "Interviewed by"
+        label_tr: "Gerçekleştiren"
+        label_fr: "Réalisé par"
+
     image: "/images/talks/dizgin-kemalizm-solidarizm.jpg"
     image_alt: "Dizgin – Kemalizm ve Solidarizm Üzerine"
 
