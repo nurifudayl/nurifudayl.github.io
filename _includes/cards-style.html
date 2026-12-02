@@ -1,0 +1,142 @@
+<style>
+/* Shared card system — layout remains in each section stylesheet. */
+:root {
+  --card-bg: #F4EDE4;
+  --card-accent: #7A3E3E;
+  --card-border: #D8C8BE;
+  --card-hover-border: #C7AFA6;
+  --card-title: #222222;
+  --card-text: #333333;
+  --card-muted: #666666;
+  --card-shadow: 0 8px 22px rgba(78,37,37,.10);
+  --card-radius: 8px;
+  --card-padding: 1rem 1.05rem;
+  --card-serif: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  --card-sans: var(--font-sans, "Source Sans 3", Arial, sans-serif);
+}
+html[data-theme="dark"] {
+  --card-bg: #7A3E3E;
+  --card-accent: #F4EDE4;
+  --card-border: rgba(244,237,228,.48);
+  --card-hover-border: #F4EDE4;
+  --card-title: #F4EDE4;
+  --card-text: #F4EDE4;
+  --card-muted: #F4EDE4;
+  --card-shadow: 0 8px 22px rgba(43,14,18,.28);
+}
+.pub-card, .project-card, .course-card, .talk-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--card-border);
+  border-left: 5px solid var(--card-accent);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+  border-color: var(--card-hover-border);
+  border-left-color: var(--card-accent);
+}
+.pub-title, .project-title, .course-title, .talk-card__title {
+  font-family: var(--card-serif) !important;
+  font-weight: 700 !important;
+  color: var(--card-title) !important;
+}
+.course-title { color: var(--card-accent) !important; }
+.pub-description, .project-description, .talk-card__description {
+  font-family: var(--card-sans) !important;
+  font-size: .9rem;
+  line-height: 1.52;
+  color: var(--card-text);
+}
+.pub-year, .pub-index-badge, .pub-count, .project-badge, .projects-count,
+.course-badge, .talk-card__badge, .talks-section__count, .talk-card__language {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 1.55rem !important;
+  padding: .2rem .58rem !important;
+  border: 1.3px solid var(--card-accent) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: var(--card-accent) !important;
+  font: 600 .72rem/1 var(--card-sans) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+.project-status-current, .course-badge-current {
+  background: var(--card-accent) !important;
+  color: var(--card-bg) !important;
+}
+.pub-links a.pub-link-button, .project-link-button, .course-page-button, .talk-card__button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .42rem !important;
+  min-height: 1.75rem !important;
+  padding: .34rem .68rem !important;
+  border: 1.4px solid var(--card-accent) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: var(--card-accent) !important;
+  font: 500 .76rem/1.2 var(--card-sans) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+/* Explicit state selectors also override older theme rules in head/custom.html. */
+html .pub-links a.pub-link-button:visited,
+html .project-link-button:visited, html .talk-card__button:visited,
+html .course-page-button:visited,
+html[data-theme] .pub-links a.pub-link-button,
+html[data-theme] .pub-links a.pub-link-button.external-link,
+html[data-theme] .pub-links a.pub-link-button.details-link,
+html[data-theme] .pub-links a.pub-link-button.external-link:visited,
+html[data-theme] .pub-links a.pub-link-button.details-link:visited,
+html[data-theme] .project-link-button,
+html[data-theme] .talk-card__button,
+html[data-theme] .course-card:hover .course-page-button {
+  background: transparent !important;
+  color: var(--card-accent) !important;
+  border-color: var(--card-accent) !important;
+}
+html[data-theme] .pub-links a.pub-link-button.external-link:hover,
+html[data-theme] .pub-links a.pub-link-button.details-link:hover,
+html[data-theme] .pub-links a.pub-link-button.external-link:focus-visible,
+html[data-theme] .pub-links a.pub-link-button.details-link:focus-visible,
+html[data-theme] .course-card a.course-page-button:focus-visible,
+html .pub-links a.pub-link-button:hover, html .project-link-button:hover,
+html .talk-card__button:hover, html[data-theme] .course-card a.course-page-button:hover,
+html .course-card a.course-page-button:hover,
+html .pub-links a.pub-link-button:focus-visible, html .project-link-button:focus-visible,
+html .talk-card__button:focus-visible, html .course-card a.course-page-button:focus-visible {
+  background: var(--card-accent) !important;
+  color: var(--card-bg) !important;
+  border-color: var(--card-accent) !important;
+}
+.course-page-button-disabled { opacity: .55; pointer-events: none; cursor: default; }
+.card-external-icon, .project-external-icon, .talk-external-icon {
+  display: inline-flex !important; flex: 0 0 auto; width: 1.05rem; height: 1.05rem;
+}
+.card-external-icon svg, .project-external-icon svg, .talk-external-icon svg, .course-page-button svg {
+  display: block; width: 1.05rem !important; height: 1.05rem !important;
+  color: currentColor !important; stroke: currentColor !important; fill: none !important;
+  stroke-width: 1.75 !important; stroke-linecap: square; stroke-linejoin: miter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-card, .project-card, .course-card, .talk-card { transition: none; }
+  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover { transform: none; }
+}
+/* Shared theme-dependent metadata and focus treatment. */
+.pub-meta, .course-section-label { color: var(--card-muted); }
+.course-icon { color: var(--card-accent); border-color: var(--card-accent); background: var(--card-bg); }
+.pub-links a:focus-visible, .project-link-button:focus-visible,
+.course-page-button:focus-visible, .talk-card__button:focus-visible {
+  outline: 2px solid var(--card-accent); outline-offset: 3px;
+}
+@media (hover: none) {
+  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover { transform: none; }
+}
+</style>
