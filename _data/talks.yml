@@ -91,6 +91,12 @@ items:
     institution_tr: "Tarih TV"
     institution_fr: "Tarih TV"
 
+    contributors:
+      - name: "Yasin Uğurlu"
+        label: "Hosted by"
+        label_tr: "Sunucu"
+        label_fr: "Présenté par"
+        
     image: "/images/talks/genc-kalemler-13.jpg"
 
     description: >-
