@@ -79,7 +79,7 @@ items:
 
     role: "Guest"
     role_tr: "Konuk"
-    role_fr: "Invitée"
+    role_fr: "Invité"
 
     institution: "Tarih TV"
     institution_tr: "Tarih TV"
