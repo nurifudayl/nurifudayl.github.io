@@ -130,15 +130,10 @@
     <h3 class="talk-card__title">
       {{ talk_title }}
     </h3>
-
     {% if current_lang == "en" and talk.subtitle %}
-      <p class="talk-card__subtitle">
-        {{ talk.subtitle }}
-      </p>
+      <p class="talk-card__subtitle">{{ talk.subtitle }}</p>
     {% elsif current_lang == "fr" and talk.subtitle_fr %}
-      <p class="talk-card__subtitle">
-        {{ talk.subtitle_fr }}
-      </p>
+      <p class="talk-card__subtitle">{{ talk.subtitle_fr }}</p>
     {% endif %}
 
     {% if talk_host or talk_role or talk_institution %}
@@ -170,9 +165,9 @@
     {% endif %}
 
     {% if talk_description %}
-      <p class="talk-card__description">
-        {{ talk_description }}
-      </p>
+      <div class="talk-card__description">
+        {{ talk_description | markdownify }}
+      </div>
     {% endif %}
 
   </div>
@@ -197,7 +192,13 @@
           rel="noopener noreferrer">
 
           <span>{{ link_label }}</span>
-          <span aria-hidden="true">↗</span>
+          <span class="talk-external-icon" aria-hidden="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 5H6.75A1.75 1.75 0 0 0 5 6.75V17.25A1.75 1.75 0 0 0 6.75 19H17.25A1.75 1.75 0 0 0 19 17.25V15"></path>
+    <path d="M10 14L19 5"></path>
+    <path d="M13.5 5H19V10.5"></path>
+  </svg>
+</span>
 
         </a>
 

@@ -1,3 +1,4 @@
+{% include cards-style.html %}
 <style>
 body,
 .initial-content {
@@ -11,7 +12,7 @@ body,
 .course-section-label,
 .course-badge,
 .course-page-button {
-  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif !important;
+  font-family: var(--card-sans) !important;
 }
 
 .page__title,
@@ -54,40 +55,8 @@ body,
   grid-template-columns: minmax(0, 1fr) 165px;
   align-items: stretch;
 
-  border: 1px solid #D8C8BE;
-  border-left: 5px solid #7A3E3E;
-  border-radius: 8px;
-
-  background: #F4EDE4;
   overflow: hidden;
 
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
-}
-
-.course-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  background: #7A3E3E;
-  transition: width 0.18s ease;
-  pointer-events: none;
-}
-
-.course-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(78, 37, 37, 0.10);
-  border-color: #7A3E3E;
-  background: #F4EDE4;
-}
-
-.course-card:hover::before {
-  width: 3px;
 }
 
 /* Main content */
@@ -95,7 +64,7 @@ body,
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 0.9rem;
-  padding: 0.95rem 1.05rem;
+  padding: var(--card-padding);
 }
 
 .course-icon {
@@ -103,15 +72,15 @@ body,
   height: 34px;
   margin-top: 0.15rem;
 
-  border: 1.3px solid #7A3E3E;
+  border: 1.3px solid var(--card-accent);
   border-radius: 50%;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  color: #7A3E3E;
-  background: #F4EDE4;
+  color: var(--card-accent);
+  background: var(--card-bg);
   flex-shrink: 0;
 }
 
@@ -127,9 +96,9 @@ body,
 .course-title {
   margin: 0 0 0.55rem 0;
   font-size: 1.38rem !important;
-  font-weight: 700 !important;
+
   line-height: 1.25;
-  color: #7A3E3E !important;
+
 }
 
 /* Badge groups */
@@ -153,34 +122,6 @@ body,
   color: #666666;
 }
 
-/* Badges: matched to publication badge style */
-.course-badge {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  min-height: 1.55rem !important;
-  padding: 0.2rem 0.58rem !important;
-
-  border: 1.3px solid #7A3E3E !important;
-  border-radius: 3px !important;
-
-  background: #F4EDE4 !important;
-  color: #7A3E3E !important;
-
-  font-size: 0.72rem !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-
-  text-decoration: none !important;
-  box-shadow: none !important;
-}
-
-.course-badge-current {
-  background: #7A3E3E !important;
-  color: #F4EDE4 !important;
-}
-
 /* Right-side course page area */
 .course-card-action {
   border-left: 1px solid #D8C8BE;
@@ -192,81 +133,9 @@ body,
   padding: 0.95rem 1rem;
 }
 
-/* Course Page button: details button family */
-.course-page-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.42rem !important;
-
-  min-height: 1.75rem !important;
-  padding: 0.26rem 0.68rem !important;
-
-  border: 1.4px solid #7A3E3E !important;
-  border-radius: 3px !important;
-
-  background: #7A3E3E !important;
-  color: #F4EDE4 !important;
-
-  font-size: 0.76rem !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-
-  text-decoration: none !important;
-  box-shadow: none !important;
-
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
-}
-
-.course-card:hover .course-page-button {
-  background: #4E2525 !important;
-  color: #F4EDE4 !important;
-  border-color: #4E2525 !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-}
-
-.course-card:hover .course-page-button span,
-.course-card:hover .course-page-button svg {
-  color: inherit !important;
-  stroke: currentColor !important;
-}
-
-/* Dark mode: keep Course Page button readable on card hover */
-html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button,
-[data-theme="dark"] .teaching-page .course-card:hover .course-page-button {
-  background: #7A3E3E !important;
-  color: #F4EDE4 !important;
-  border-color: #F4EDE4 !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-}
-
-html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button span,
-html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button svg,
-[data-theme="dark"] .teaching-page .course-card:hover .course-page-button span,
-[data-theme="dark"] .teaching-page .course-card:hover .course-page-button svg {
-  color: #F4EDE4 !important;
-  stroke: #F4EDE4 !important;
-}
-
 .course-page-button-disabled {
   cursor: default;
   pointer-events: none;
-}
-
-.course-page-button svg {
-  width: 1.05rem !important;
-  height: 1.05rem !important;
-  color: currentColor !important;
-  stroke: currentColor !important;
-  fill: none !important;
-  stroke-width: 1.75 !important;
-  stroke-linecap: square !important;
-  stroke-linejoin: miter !important;
 }
 
 /* Responsive */
@@ -307,22 +176,6 @@ html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button sv
   color: #111111 !important;
   opacity: 1 !important;
   font-weight: 700 !important;
-}
-
-/* Dark mode: keep Course Page button readable on card hover */
-html[data-theme="dark"] .course-card:hover .course-page-button {
-  background: #F4EDE4 !important;
-  color: #4E2525 !important;
-  border-color: #F4EDE4 !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-}
-
-/* Keep the label and icon in the hover button in step with its light background. */
-html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button span,
-html[data-theme="dark"] .teaching-page .course-card:hover .course-page-button svg {
-  color: #4E2525 !important;
-  stroke: #4E2525 !important;
 }
 
 /* FINAL OVERRIDE — Course labels in light/dark mode */
