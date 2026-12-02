@@ -131,6 +131,16 @@
       {{ talk_title }}
     </h3>
 
+    {% if current_lang == "en" and talk.subtitle %}
+      <p class="talk-card__subtitle">
+        {{ talk.subtitle }}
+      </p>
+    {% elsif current_lang == "fr" and talk.subtitle_fr %}
+      <p class="talk-card__subtitle">
+        {{ talk.subtitle_fr }}
+      </p>
+    {% endif %}
+
     {% if talk_host or talk_role or talk_institution %}
       <div class="talk-card__context">
 
