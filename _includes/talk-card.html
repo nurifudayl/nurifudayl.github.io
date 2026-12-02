@@ -164,6 +164,27 @@
       </div>
     {% endif %}
 
+    {% if talk.contributors %}
+      <div class="talk-card__contributors">
+        {% for contributor in talk.contributors %}
+
+          {% assign contributor_label = contributor.label %}
+
+          {% if current_lang == "tr" and contributor.label_tr %}
+            {% assign contributor_label = contributor.label_tr %}
+          {% elsif current_lang == "fr" and contributor.label_fr %}
+            {% assign contributor_label = contributor.label_fr %}
+          {% endif %}
+
+          <div class="talk-card__contributor">
+            <strong>{{ contributor_label | escape }}:</strong>
+            {{ contributor.name | escape }}
+          </div>
+
+        {% endfor %}
+      </div>
+    {% endif %}
+    
     {% if talk_description %}
       <div class="talk-card__description">
         {{ talk_description | markdownify }}
