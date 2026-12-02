@@ -24,7 +24,7 @@ html[data-theme="dark"] {
   --card-muted: #F4EDE4;
   --card-shadow: 0 8px 22px rgba(43,14,18,.28);
 }
-.pub-card, .project-card, .course-card, .talk-card {
+.pub-card, .project-card, .course-card, .talk-card, .translation-item {
   box-sizing: border-box;
   min-width: 0;
   border: 1px solid var(--card-border);
@@ -33,13 +33,13 @@ html[data-theme="dark"] {
   background: var(--card-bg);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-.pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover {
+.pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover, .translation-item:hover {
   transform: translateY(-2px);
   box-shadow: var(--card-shadow);
   border-color: var(--card-hover-border);
   border-left-color: var(--card-accent);
 }
-.pub-title, .project-title, .course-title, .talk-card__title {
+.pub-title, .project-title, .course-title, .talk-card__title, .translation-title {
   font-family: var(--card-serif) !important;
   font-weight: 700 !important;
   color: var(--card-title) !important;
@@ -52,7 +52,7 @@ html[data-theme="dark"] {
   color: var(--card-text);
 }
 .pub-year, .pub-index-badge, .pub-count, .project-badge, .projects-count,
-.course-badge, .talk-card__badge, .talks-section__count, .talk-card__language {
+.course-badge, .talk-card__badge, .talks-section__count, .talk-card__language, .translation-year {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -66,11 +66,11 @@ html[data-theme="dark"] {
   text-decoration: none !important;
   box-shadow: none !important;
 }
-.project-status-current, .course-badge-current {
+.project-status-current, .course-badge-current, .translation-year:first-child {
   background: var(--card-accent) !important;
   color: var(--card-bg) !important;
 }
-.pub-links a.pub-link-button, .project-link-button, .course-page-button, .talk-card__button {
+.pub-links a.pub-link-button, .project-link-button, .course-page-button, .talk-card__button, .translation-actions a, .translation-actions .copy-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -108,10 +108,10 @@ html[data-theme] .pub-links a.pub-link-button.external-link:focus-visible,
 html[data-theme] .pub-links a.pub-link-button.details-link:focus-visible,
 html[data-theme] .course-card a.course-page-button:focus-visible,
 html .pub-links a.pub-link-button:hover, html .project-link-button:hover,
-html .talk-card__button:hover, html[data-theme] .course-card a.course-page-button:hover,
+html .talk-card__button:hover, html .translation-actions a:hover, html .translation-actions .copy-btn:hover, html[data-theme] .course-card a.course-page-button:hover,
 html .course-card a.course-page-button:hover,
 html .pub-links a.pub-link-button:focus-visible, html .project-link-button:focus-visible,
-html .talk-card__button:focus-visible, html .course-card a.course-page-button:focus-visible {
+html .talk-card__button:focus-visible, html .translation-actions a:focus-visible, html .translation-actions .copy-btn:focus-visible, html .course-card a.course-page-button:focus-visible {
   background: var(--card-accent) !important;
   color: var(--card-bg) !important;
   border-color: var(--card-accent) !important;
@@ -126,17 +126,17 @@ html .talk-card__button:focus-visible, html .course-card a.course-page-button:fo
   stroke-width: 1.75 !important; stroke-linecap: square; stroke-linejoin: miter;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pub-card, .project-card, .course-card, .talk-card { transition: none; }
-  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover { transform: none; }
+  .pub-card, .project-card, .course-card, .talk-card, .translation-item { transition: none; }
+  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover, .translation-item:hover { transform: none; }
 }
 /* Shared theme-dependent metadata and focus treatment. */
 .pub-meta, .course-section-label { color: var(--card-muted); }
 .course-icon { color: var(--card-accent); border-color: var(--card-accent); background: var(--card-bg); }
 .pub-links a:focus-visible, .project-link-button:focus-visible,
-.course-page-button:focus-visible, .talk-card__button:focus-visible {
+.course-page-button:focus-visible, .talk-card__button:focus-visible, .translation-actions a:focus-visible, .translation-actions .copy-btn:focus-visible {
   outline: 2px solid var(--card-accent); outline-offset: 3px;
 }
 @media (hover: none) {
-  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover { transform: none; }
+  .pub-card:hover, .project-card:hover, .course-card:hover, .talk-card:hover, .translation-item:hover { transform: none; }
 }
 </style>
