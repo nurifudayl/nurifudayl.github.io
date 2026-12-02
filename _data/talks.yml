@@ -16,6 +16,50 @@
 # En fazla bir kayıtta featured: true kullanılması önerilir.
 
 items:
+  - date: "2026-12-01"
+    featured: true
+
+    type: "INTERVIEW"
+    type_tr: "SÖYLEŞİ"
+    type_fr: "ENTRETIEN"
+
+    language: "TR"
+
+    title: "Korporatist Teleolojiyi Sorgulamak: Kemalizm ve Solidarizm Üzerine"
+    title_tr: "Korporatist Teleolojiyi Sorgulamak: Kemalizm ve Solidarizm Üzerine"
+    title_fr: "Korporatist Teleolojiyi Sorgulamak: Kemalizm ve Solidarizm Üzerine"
+
+    subtitle: "Questioning Corporatist Teleology: On Kemalism and Solidarism"
+    subtitle_fr: "Interroger la téléologie corporatiste : sur le kémalisme et le solidarisme"
+
+    role: "Interviewee"
+    role_tr: "Konuk"
+    role_fr: "Invité"
+
+    institution: "Dizgin"
+
+    image: "/images/talks/dizgin-kemalizm-solidarizm.jpg"
+    image_alt: "Dizgin – Kemalizm ve Solidarizm Üzerine"
+
+    description: >-
+      An interview on Kemalism, solidarism, and Hüseyin Nail Kubalı,
+      based on my article published in *Turkish Studies*.
+
+    description_tr: >-
+      *Turkish Studies* dergisinde yayımlanan makalem vesilesiyle
+      Kemalizm, solidarizm ve Hüseyin Nail Kubalı üzerine bir söyleşi.
+
+    description_fr: >-
+      Un entretien sur le kémalisme, le solidarisme et Hüseyin Nail Kubalı,
+      à l’occasion de la publication de mon article dans *Turkish Studies*.
+
+    links:
+      - url: "https://dizgin.com.tr/nuri-fudayl-kiciroglu-ile-korporatist-teleolojiyi-sorgulamak-kemalizm-ve-solidarizm-uzerine/"
+        label: "Read the interview"
+        label_tr: "Söyleşiyi okuyun"
+        label_fr: "Lire l’entretien"
+        primary: true
+        
   - date: "2026-05-23"
     featured: true
 
