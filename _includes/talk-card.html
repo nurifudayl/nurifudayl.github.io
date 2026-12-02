@@ -113,16 +113,16 @@
         </span>
       {% endif %}
 
-      {% if talk.date %}
-        <time datetime="{{ talk.date }}">
-          {{ talk.date | date: "%d.%m.%Y" }}
-        </time>
-      {% endif %}
-
       {% if talk.language %}
         <span class="talk-card__language">
           {{ talk.language }}
         </span>
+      {% endif %}
+
+      {% if talk.date %}
+        <time datetime="{{ talk.date }}">
+          {{ talk.date | date: "%d.%m.%Y" }}
+        </time>
       {% endif %}
 
     </div>
