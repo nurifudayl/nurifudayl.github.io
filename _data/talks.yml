@@ -61,7 +61,7 @@ items:
         primary: true
         
   - date: "2026-05-23"
-    featured: true
+    featured: false
 
     type: "TV PROGRAMME"
     type_tr: "TV PROGRAMI"
